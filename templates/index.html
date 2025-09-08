@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Простой чат + звонки</title>
+    <script src="https://cdn.socket.io/4.7.1/socket.io.min.js"></script>
+</head>
+<body>
+    <h2>Простой чат</h2>
+    <div id="chat" style="height:200px; overflow-y:scroll; border:1px solid #ccc;"></div>
+    <input id="msg" placeholder="Написать сообщение..." autocomplete="off"/>
+    <button onclick="sendMessage()">Отправить</button>
+
+    <h3>Звонки</h3>
+    <button onclick="startCall()">Начать звонок</button>
+    <video id="localVideo" autoplay muted style="width:200px; border:1px solid #000;"></video>
+    <video id="remoteVideo" autoplay style="width:200px; border:1px solid #000;"></video>
+
+    <script>
+        var socket = io();
+        var pc;
+        var localStream;
+
+        // Чат
+        socket.on('message', function(msg){
+            var chat = document.getElementById('chat');
+            chat.innerHTML += '<div>'+msg+'</div>';
+            chat.scrollTop = chat.scrollHeight;
+        });
+        function sendMessage(){
+            var input = document.getElementById('msg');
+            socket.send(input.value);
+            input.value = '';
+        }
+
+        // Звонок
+        async function startCall(){
+            pc = new RTCPeerConnection();
+
+            pc.onicecandidate = event => {
+                if(ev
+    <script src="/static/script.js"></script>
